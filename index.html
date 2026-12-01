@@ -5,13 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="refresh" content="0; url=https://ns81772h-3241.uks1.devtunnels.ms/rollout/setup">
   <title>Konnect Intelligence</title>
+  <style>
+    :root { font: 100%/1.5 system-ui, sans-serif; color: #142238; background: #edf3f6; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; }
+    main { width: min(100%, 31rem); box-sizing: border-box; padding: clamp(1.3rem, 5vw, 2.5rem); background: #fff; border: 1px solid #cbd9e1; border-radius: 1rem; box-shadow: 0 .8rem 2.6rem #14223814; }
+    h1 { margin: 0; line-height: 1.1; letter-spacing: -.04em; font-size: clamp(1.9rem, 7vw, 2.7rem); }
+    p { margin: .65rem 0 1.5rem; color: #40516a; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    a, button { box-sizing: border-box; display: inline-flex; padding: .65rem .95rem; border: 1px solid #096276; border-radius: .5rem; align-items: center; font: inherit; font-weight: 650; cursor: pointer; }
+    a { background: #096276; color: #fff; text-decoration: none; }
+    button { background: #fff; color: #0a5263; }
+    a:hover { background: #084858; }
+    button:hover { background: #edf6f8; }
+    :focus-visible { outline: 3px solid #167991; outline-offset: 3px; }
+    #status:not(:empty) { display: block; margin-top: .85rem; color: #40516a; font-size: .9rem; }
+    input { box-sizing: border-box; width: 100%; margin-top: .45rem; padding: .5rem; font: inherit; }
+  </style>
 </head>
 <body>
   <main>
     <h1>Konnect Intelligence</h1>
-    <a href="https://ns81772h-3241.uks1.devtunnels.ms/rollout/setup" rel="noreferrer">Open staff sign-in</a>
+    <p>Open in Chrome or Edge and sign in with your Konnect work email.</p>
+    <div class="actions">
+      <a href="https://ns81772h-3241.uks1.devtunnels.ms/rollout/setup" rel="noreferrer">Open Control Centre</a>
+      <button id="copy" type="button">Copy staff link</button>
+    </div>
+    <span id="status" role="status"></span>
+    <input id="staff-link" aria-label="Staff link" value="https://konnect1990.github.io/ai/" readonly hidden>
   </main>
+  <script>
+    const staffLink = document.querySelector('#staff-link');
+    const status = document.querySelector('#status');
+
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(staffLink.value);
+        status.textContent = 'Link copied.';
+      } catch {
+        staffLink.hidden = false;
+        staffLink.focus();
+        staffLink.select();
+        status.textContent = 'Copy this link into Chrome or Edge.';
+      }
+    });
+  </script>
 </body>
 </html>
